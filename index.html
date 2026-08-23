@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google Ads conversion / visitor tag. Set VITE_GOOGLE_ADS_ID=AW-XXXXXXXXXX. -->
+    <script>
+      (function () {
+        var googleAdsId = '%VITE_GOOGLE_ADS_ID%';
+        if (!googleAdsId || !googleAdsId.startsWith('AW-')) return;
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(googleAdsId);
+        document.head.appendChild(script);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', googleAdsId);
+      })();
+    </script>
+
+    <!-- Google AdSense display/Auto Ads loader. Set VITE_ADSENSE_CLIENT=ca-pub-XXXXXXXX. -->
+    <script>
+      (function () {
+        var client = '%VITE_ADSENSE_CLIENT%';
+        if (!client || !client.startsWith('ca-pub-')) return;
+        var script = document.createElement('script');
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
+        document.head.appendChild(script);
+      })();
+    </script>
+
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Build a resume that looks as good as your work. Professional templates, live preview, PDF and DOCX export. No account required." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Resumé — Build resumes worth reading</title>
+
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
