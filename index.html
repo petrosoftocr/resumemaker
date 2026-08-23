@@ -1,47 +1,163 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google Ads conversion / visitor tag. Set VITE_GOOGLE_ADS_ID=AW-XXXXXXXXXX. -->
+    <!-- =========================================================
+         GOOGLE ADS
+         Used for Google Ads visitor/conversion tracking.
+         Add this variable in Vercel:
+         VITE_GOOGLE_ADS_ID=AW-XXXXXXXXXX
+    ========================================================== -->
     <script>
       (function () {
         var googleAdsId = '%VITE_GOOGLE_ADS_ID%';
-        if (!googleAdsId || !googleAdsId.startsWith('AW-')) return;
+
+        if (
+          !googleAdsId ||
+          googleAdsId === '%VITE_GOOGLE_ADS_ID%' ||
+          !googleAdsId.startsWith('AW-')
+        ) {
+          return;
+        }
+
         var script = document.createElement('script');
+
         script.async = true;
-        script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(googleAdsId);
+        script.src =
+          'https://www.googletagmanager.com/gtag/js?id=' +
+          encodeURIComponent(googleAdsId);
+
         document.head.appendChild(script);
+
         window.dataLayer = window.dataLayer || [];
-        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+        window.gtag =
+          window.gtag ||
+          function () {
+            window.dataLayer.push(arguments);
+          };
+
         window.gtag('js', new Date());
         window.gtag('config', googleAdsId);
       })();
     </script>
 
-    <!-- Google AdSense display/Auto Ads loader. Set VITE_ADSENSE_CLIENT=ca-pub-XXXXXXXX. -->
-    <script>
-      (function () {
-        var client = '%VITE_ADSENSE_CLIENT%';
-        if (!client || !client.startsWith('ca-pub-')) return;
-        var script = document.createElement('script');
-        script.async = true;
-        script.crossOrigin = 'anonymous';
-        script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
-        document.head.appendChild(script);
-      })();
-    </script>
+    <!-- =========================================================
+         GOOGLE ADSENSE
+         Required for AdSense site verification and serving ads.
+         Publisher:
+         ca-pub-4737942167913583
+    ========================================================== -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4737942167913583"
+      crossorigin="anonymous"
+    ></script>
 
+    <!-- =========================================================
+         BASIC META
+    ========================================================== -->
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Build a resume that looks as good as your work. Professional templates, live preview, PDF and DOCX export. No account required." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
-    <title>Resumé — Build resumes worth reading</title>
 
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+      name="description"
+      content="Create professional resumes with modern templates, live preview, PDF export and DOCX export."
+    />
+
+    <meta
+      name="keywords"
+      content="resume builder, resume maker, CV builder, free resume builder, PDF resume, DOCX resume, professional resume templates"
+    />
+
+    <meta name="author" content="Resumé" />
+
+    <meta name="robots" content="index, follow" />
+
+    <!-- =========================================================
+         FAVICON
+    ========================================================== -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+
+    <!-- =========================================================
+         GOOGLE FONTS
+    ========================================================== -->
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- =========================================================
+         OPEN GRAPH
+    ========================================================== -->
+    <meta
+      property="og:title"
+      content="Resumé — Build resumes worth reading"
+    />
+
+    <meta
+      property="og:description"
+      content="Create professional resumes with modern templates, live preview, PDF and DOCX export."
+    />
+
+    <meta
+      property="og:type"
+      content="website"
+    />
+
+    <meta
+      property="og:url"
+      content="https://thumbforgestudio.vercel.app/"
+    />
+
+    <!-- =========================================================
+         TWITTER / SOCIAL PREVIEW
+    ========================================================== -->
+    <meta
+      name="twitter:card"
+      content="summary_large_image"
+    />
+
+    <meta
+      name="twitter:title"
+      content="Resumé — Build resumes worth reading"
+    />
+
+    <meta
+      name="twitter:description"
+      content="Create professional resumes with modern templates, live preview, PDF and DOCX export."
+    />
+
+    <!-- =========================================================
+         SITE TITLE
+    ========================================================== -->
+    <title>Resumé — Build resumes worth reading</title>
   </head>
+
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+
+    <script
+      type="module"
+      src="/src/main.tsx"
+    ></script>
   </body>
 </html>
